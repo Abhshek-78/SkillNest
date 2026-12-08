@@ -7,6 +7,7 @@
 .hero-section {
     max-width: 1200px;
     margin: 35px auto 0;
+    margin-top: 1px;
     padding: 25px;
 }
 
@@ -16,7 +17,7 @@
     gap: 50px;
     align-items: center;
     background: white;
-    padding: 55px;
+    padding: 15px;
     border-radius: 28px;
 }
 
