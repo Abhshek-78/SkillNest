@@ -1,0 +1,138 @@
+.navbar {
+    width: 100%;
+    height: 76px;
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid #edf0f5;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: blur(12px);
+}
+
+.navbar-container {
+    max-width: 1200px;
+    height: 100%;
+    margin: auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.navbar-logo {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 23px;
+    font-weight: 800;
+    color: #111827;
+    text-decoration: none;
+}
+
+.logo-icon {
+    display: flex;
+    color: #4f46e5;
+}
+
+.navbar-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.navbar-links a {
+    text-decoration: none;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.navbar-links a:hover,
+.navbar-links a.active {
+    color: #4f46e5;
+}
+
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.nav-login {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    text-decoration: none;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.nav-register {
+    border: none;
+    border-radius: 9px;
+    background: #4f46e5;
+    color: white;
+    padding: 12px 19px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.nav-register:hover {
+    background: #3730a3;
+    transform: translateY(-2px);
+}
+
+.mobile-menu-btn,
+.mobile-nav-actions {
+    display: none;
+}
+
+@media (max-width: 850px) {
+    .navbar-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        width: 100%;
+        padding: 24px;
+        background: white;
+        border-bottom: 1px solid #edf0f5;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 22px;
+    }
+
+    .navbar-links.show-menu {
+        display: flex;
+    }
+
+    .navbar-actions {
+        display: none;
+    }
+
+    .mobile-menu-btn {
+        display: flex;
+        background: none;
+        border: none;
+        color: #1e293b;
+    }
+
+    .mobile-nav-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .mobile-nav-actions button {
+        background: #f1f5f9;
+        border: none;
+        border-radius: 8px;
+        padding: 12px;
+        color: #334155;
+        font-weight: 600;
+    }
+}
