@@ -19,21 +19,6 @@
     justify-content: space-between;
 }
 
-.navbar-logo {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    font-size: 23px;
-    font-weight: 800;
-    color: #111827;
-    text-decoration: none;
-}
-
-.logo-icon {
-    display: flex;
-    color: #4f46e5;
-}
-
 .navbar-links {
     display: flex;
     align-items: center;

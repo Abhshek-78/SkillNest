@@ -8,6 +8,7 @@ import {
 
 import { useAuth } from "../../context/AuthContext";
 import api from "../../services/api";
+import BrandLogo from "../../components/common/BrandLogo";
 
 import "../admin/Dashboard.css";
 import "./StudentDashboard.css";
@@ -59,11 +60,11 @@ const StudentDashboard = () => {
     };
 
     const getCourseLink = (item) => {
-        const course = getCourse(item);
+    const enrollmentId = item?.enrollmentId || item?._id;
 
-        return course._id
-            ? `/course/${course._id}`
-            : "/catalog";
+    return enrollmentId
+        ? `/learn/${enrollmentId}`
+        : "/dashboard";
     };
 
     return (
@@ -72,9 +73,7 @@ const StudentDashboard = () => {
             {/* Sidebar */}
             <aside className="dashboard-sidebar">
 
-                <Link to="/" className="dashboard-logo">
-                    Skill<span>Nest</span>
-                </Link>
+                <BrandLogo className="dashboard-logo" />
 
                 <p className="sidebar-label">STUDENT WORKSPACE</p>
 

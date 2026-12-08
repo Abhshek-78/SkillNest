@@ -21,15 +21,7 @@
 }
 
 .dashboard-logo {
-    font-size: 27px;
-    font-weight: 800;
-    color: #172033;
-    text-decoration: none;
-    padding: 0 10px;
-}
-
-.dashboard-logo span {
-    color: #4f46e5;
+    margin: 0 10px;
 }
 
 .sidebar-label {

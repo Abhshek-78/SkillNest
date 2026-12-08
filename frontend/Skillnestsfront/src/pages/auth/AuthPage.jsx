@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Eye, EyeOff, GraduationCap } from "lucide-react";
+import { Eye, EyeOff } from "lucide-react";
 
 import { useAuth } from "../../context/AuthContext";
+import BrandLogo from "../../components/common/BrandLogo";
 import "./AuthPage.css";
 
 const passwordScore = (password) => {
@@ -136,10 +137,7 @@ export default function AuthPage({ mode }) {
 
                 <div className="sidebar-top">
 
-                    <Link to="/" className="auth-logo">
-                        <GraduationCap size={30} />
-                        <span>SkillNest</span>
-                    </Link>
+                    <BrandLogo className="auth-logo" />
 
                     <Link to="/" className="back-home">
                         ← Back to Home
@@ -211,10 +209,7 @@ export default function AuthPage({ mode }) {
 
                     {/* MOBILE LOGO */}
 
-                    <Link to="/" className="mobile-logo">
-                        <GraduationCap size={28} />
-                        SkillNest
-                    </Link>
+                    <BrandLogo className="mobile-logo" />
 
 
                     {/* LOGIN / REGISTER TABS */}

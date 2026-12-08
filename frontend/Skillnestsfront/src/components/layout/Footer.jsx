@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
-    GraduationCap,
     ArrowRight,
     Mail,
     CodeXml,
     BriefcaseBusiness,
     Camera
 } from "lucide-react";
+import BrandLogo from "../common/BrandLogo";
 
 import "./Footer.css";
 
@@ -36,10 +36,7 @@ export default function Footer() {
 
                 <div className="footer-brand">
 
-                    <Link to="/" className="footer-logo">
-                        <GraduationCap size={30} />
-                        <span>SkillNest</span>
-                    </Link>
+                    <BrandLogo className="footer-logo" />
 
                     <p>
                         Small courses. Big possibilities.

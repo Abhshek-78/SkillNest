@@ -9,27 +9,15 @@ import ExploreCatalog from "./pages/public/ExploreCatalog";
 import CourseDetails from "./pages/public/CourseDetails";
 import AdminDashboard from "./pages/admin/AdminDashboard";
 import StudentDashboard from "./pages/student/StudentDashboard";
-function DashboardPlaceholder({ title }) {
-  return (
-    <div style={{ padding: "40px" }}>
-      <h1>{title}</h1>
-      <p>Dashboard development is coming next.</p>
-    </div>
-  );
-}
+import StudentLearning from "./pages/student/StudentLearning";
+import AdminCourseManagement from "./pages/admin/AdminCourseManagement";
 
 function AppRoutes() {
-  const { user, loading } = useAuth();
+  const { loading } = useAuth();
 
   if (loading) {
     return <div>Loading SkillNest...</div>;
   }
-
-  const homeRedirect = user
-    ? user.role === "admin"
-      ? "/admin/dashboard"
-      : "/student/dashboard"
-    : "/login";
 
   return (
     <Routes>
@@ -40,11 +28,18 @@ function AppRoutes() {
       <Route path="/catalog" element={<ExploreCatalog />} />
       <Route element={<ProtectedRoute allowedRole="admin" />}>
         <Route path="/admin/dashboard" element={<AdminDashboard />} />
+        <Route path="/admin/courses" element={<AdminCourseManagement />} />
       </Route>
 
       <Route element={<ProtectedRoute allowedRole="student" />}>
-        <Route path="/dashboard" element={<StudentDashboard />} />
+        <Route path="/student/dashboard" element={<StudentDashboard />} />
+        <Route path="/learn/:enrollmentId" element={<StudentLearning />} />
       </Route>
+
+      <Route
+        path="/dashboard"
+        element={<Navigate to="/student/dashboard" replace />}
+      />
 
       <Route path="/course/:id" element={<CourseDetails />} />
       <Route path="*" element={<Navigate to="/" replace />} />

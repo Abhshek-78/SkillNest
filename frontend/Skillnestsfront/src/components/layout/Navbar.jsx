@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
-import { GraduationCap, Menu, X, UserRound } from "lucide-react";
+import { Menu, X, UserRound } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
+import BrandLogo from "../common/BrandLogo";
 import "./Navbar.css";
 
 export default function Navbar() {
@@ -14,12 +15,7 @@ export default function Navbar() {
         <header className="navbar">
             <div className="navbar-container">
 
-                <Link to="/" className="navbar-logo" onClick={closeMenu}>
-                    <span className="logo-icon">
-                        <GraduationCap size={27} />
-                    </span>
-                    <span>SkillNest</span>
-                </Link>
+                <BrandLogo className="navbar-logo" />
 
                 <nav className={`navbar-links ${menuOpen ? "show-menu" : ""}`}>
                     <NavLink to="/" onClick={closeMenu}>Home</NavLink>
