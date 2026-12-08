@@ -192,10 +192,12 @@ when prompted:
 | Variable | Value |
 | --- | --- |
 | `MONGO_URI` | Production MongoDB connection string |
-| `CLIENT_URL` | Exact public Vercel frontend origin, without a path or trailing slash |
 
-Render generates `JWT_SECRET`; the Blueprint sets `NODE_ENV=production`, the
-health check at `/api/health`, and the `npm ci` / `npm start` commands. Set
+The Blueprint sets `CLIENT_URL` to the deployed SkillNest Vercel origin,
+generates `JWT_SECRET`, sets `NODE_ENV=production`, and configures the health
+check at `/api/health` plus the `npm ci` / `npm start` commands. If the Vercel
+domain changes, update `CLIENT_URL` in `render.yaml` and Render's environment
+settings to the exact HTTPS origin (without a path or trailing slash). Set
 `JWT_EXPIRES_IN` only if you need a value other than the Blueprint's `7d`.
 
 Before deploying, create a MongoDB database and allow connections from Render

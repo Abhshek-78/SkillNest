@@ -10,7 +10,7 @@ services:
       - key: NODE_ENV
         value: production
       - key: CLIENT_URL
-        sync: false
+        value: https://skill-nest-dq1w-one.vercel.app
       - key: MONGO_URI
         sync: false
       - key: JWT_SECRET
