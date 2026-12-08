@@ -64,19 +64,7 @@ Administrators can:
 
 ---
 
-## Objectives
 
-The primary objectives of SkillNest are:
-
-1. Provide a user-friendly online learning environment.
-2. Simplify course discovery and enrollment.
-3. Allow administrators to manage educational content.
-4. Organize learning content into modules and lessons.
-5. Track student learning progress automatically.
-6. Provide role-based access control.
-7. Build a scalable and maintainable MERN-stack application.
-
----
 
 ## Key Features
 
