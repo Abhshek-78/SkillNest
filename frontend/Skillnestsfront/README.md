@@ -36,6 +36,42 @@ put secrets in them.
 For backend setup and API endpoint details, see the
 [backend README](../../backend/README.md).
 
+## Deploy to Vercel
+
+This repository contains multiple projects. In Vercel, import the repository
+and set **Root Directory** to `frontend/Skillnestsfront`. Use the Vite preset
+with these settings:
+
+| Setting | Value |
+| --- | --- |
+| Install command | `npm install` |
+| Build command | `npm run build` |
+| Output directory | `dist` |
+
+Add `VITE_API_URL` in the Vercel project environment variables for Production
+and any Preview environments that need to work. Set it to the public HTTPS
+backend URL including the `/api` path, for example
+`https://api.example.com/api`. Do not use a localhost URL. The production build
+checks this value and fails if it is missing, not HTTPS, points to localhost,
+or does not end in `/api`. The example file
+[.env.production.example](./.env.production.example) shows the required format.
+
+The [vercel.json](./vercel.json) rewrite serves the SPA entry point for direct
+visits and refreshes on client-side routes such as `/catalog` and
+`/student/dashboard`.
+
+Before deploying, configure the backend's `CLIENT_URL` to the exact deployed
+frontend origin so its CORS policy allows browser requests from Vercel. For
+preview deployments using different origins, the backend CORS configuration
+must also allow the preview origin.
+
+Run a production build locally after setting the production API URL:
+
+```bash
+npm run build
+npm run preview
+```
+
 ## Available scripts
 
 Run these commands from `frontend/Skillnestsfront`:
