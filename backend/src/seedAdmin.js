@@ -1,9 +1,9 @@
-import dotenv from "dotenv";
-dotenv.config();
-
+import loadEnvironment from "./config/loadEnvironment.js";
 import connectDB from "./config/db.js";
 import User from "./models/user.js";
 import bcrypt from "bcryptjs";
+
+loadEnvironment();
 
 const createAdmin = async () => {
     try {

@@ -17,7 +17,7 @@ export default defineConfig(({ command, mode }) => {
       throw new Error('VITE_API_URL must be an absolute HTTPS URL ending in /api.')
     }
 
-    const localHosts = ['localhost', '127.0.0.1', '::1']
+    const localHosts = ['localhost', '127.0.0.1', '::1', '[::1]']
     const apiPath = parsedApiUrl.pathname.replace(/\/+$/, '')
 
     if (

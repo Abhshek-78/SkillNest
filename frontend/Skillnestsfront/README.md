@@ -49,11 +49,11 @@ with these settings:
 | Output directory | `dist` |
 
 Add `VITE_API_URL` in the Vercel project environment variables for Production
-and any Preview environments that need to work. Set it to the public HTTPS
-backend URL including the `/api` path, for example
-`https://api.example.com/api`. Do not use a localhost URL. The production build
-checks this value and fails if it is missing, not HTTPS, points to localhost,
-or does not end in `/api`. The example file
+and any Preview environments that need to work. Set it to the actual public
+Render backend URL including the `/api` path, for example
+`https://skillnest-api.onrender.com/api`. Do not use a localhost URL. The
+production build checks this value and fails if it is missing, not HTTPS,
+points to localhost, or does not end in `/api`. The example file
 [.env.production.example](./.env.production.example) shows the required format.
 
 The [vercel.json](./vercel.json) rewrite serves the SPA entry point for direct
@@ -62,8 +62,18 @@ visits and refreshes on client-side routes such as `/catalog` and
 
 Before deploying, configure the backend's `CLIENT_URL` to the exact deployed
 frontend origin so its CORS policy allows browser requests from Vercel. For
-preview deployments using different origins, the backend CORS configuration
-must also allow the preview origin.
+preview deployments using different origins, add their exact HTTPS origins to
+the backend's comma-separated `CLIENT_URL` setting.
+
+Recommended deployment order:
+
+1. Deploy the backend using the instructions in the
+   [backend README](../../backend/README.md), including the production MongoDB
+   URI and the intended Vercel origin in Render's environment settings.
+2. Set `VITE_API_URL` to the resulting Render URL ending in `/api`, then deploy
+   the Vercel frontend.
+3. If the deployed Vercel origin differs from the intended origin, update
+   Render's `CLIENT_URL` to the actual origin and restart/redeploy the backend.
 
 Run a production build locally after setting the production API URL:
 
