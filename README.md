@@ -472,7 +472,7 @@ Create:
 Example:
 
 ```env
-PORT=5000
+PORT=xxxx
 
 MONGODB_URI=your_mongodb_connection_string
 
@@ -480,7 +480,7 @@ JWT_SECRET=your_secure_jwt_secret
 
 NODE_ENV=development
 
-CLIENT_URL=http://localhost:5173
+CLIENT_URL=http://
 ```
 
 **Important:** Use the exact MongoDB environment variable name referenced in your backend configuration. If your code uses `MONGO_URI` instead of `MONGODB_URI`, configure that name instead.
@@ -762,7 +762,7 @@ The recommended deployment architecture is:
 Backend:
 
 ```env
-PORT=5000
+PORT=xxxx
 MONGODB_URI=your_production_mongodb_uri
 JWT_SECRET=your_production_jwt_secret
 NODE_ENV=production
